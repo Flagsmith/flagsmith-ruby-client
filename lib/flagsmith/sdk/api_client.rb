@@ -30,13 +30,23 @@ module Flagsmith
     def build_headers(faraday, config)
       faraday.headers['Accept'] = 'application/json'
       faraday.headers['Content-Type'] = 'application/json'
-      faraday.headers['X-Environment-Key'] = config.environment_key
       faraday.headers['User-Agent'] = Flagsmith::SDK::Utils.user_agent
       faraday.headers.merge!(config.custom_headers)
+      # Set last, so custom_headers cannot replace it (same as the events API).
+      faraday.headers['X-Environment-Key'] = config.environment_key
     end
 
     def configure_logger(faraday, config)
-      faraday.response :logger, config.logger
+      faraday.response :logger, config.logger do |formatter|
+        redact_custom_headers(formatter, config)
+      end
+    end
+
+    # custom_headers often carry credentials, keep their values out of the logs.
+    def redact_custom_headers(formatter, config)
+      Faraday::Utils::Headers.new.update(config.custom_headers).each_key do |name|
+        formatter.filter(/^(#{Regexp.escape(name)}: ).*$/i, '\1"[REDACTED]"')
+      end
     end
 
     def configure_retries(faraday, config)
