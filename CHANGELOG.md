@@ -1,5 +1,23 @@
 # Changelog
 
+## [5.4.1](https://github.com/Flagsmith/flagsmith-ruby-client/compare/v5.4.0...v5.4.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* publish gem to RubyGems on release via trusted publishing ([#135](https://github.com/Flagsmith/flagsmith-ruby-client/issues/135)) ([144765d](https://github.com/Flagsmith/flagsmith-ruby-client/commit/144765ddb996b95b2532c7b11046abbbc42a5810))
+
+
+### CI
+
+* Publish from a protected environment and pin actions ([#141](https://github.com/Flagsmith/flagsmith-ruby-client/issues/141)) ([d1538b9](https://github.com/Flagsmith/flagsmith-ruby-client/commit/d1538b9765e184b96ce863518e20a93281de2dd1))
+
+
+### Other
+
+* remove release-please workflow ([#139](https://github.com/Flagsmith/flagsmith-ruby-client/issues/139)) ([501f9af](https://github.com/Flagsmith/flagsmith-ruby-client/commit/501f9afc4b7a8620fb527c97c62bcfdc988c3672))
+* Use the shared Renovate preset ([#140](https://github.com/Flagsmith/flagsmith-ruby-client/issues/140)) ([8311636](https://github.com/Flagsmith/flagsmith-ruby-client/commit/83116365ceef928ccda4e60d24e19901f4de1110))
+
 ## [5.4.0](https://github.com/Flagsmith/flagsmith-ruby-client/compare/v5.3.0...v5.4.0) (2026-11-23)
 
 
