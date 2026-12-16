@@ -23,16 +23,23 @@ RSpec.describe Flagsmith do
 
   describe '#get_identity_flags' do
     it 'puts an identity in the same percentage split segment as Flagsmith does' do
+      # Given
       offline_handler = Flagsmith::OfflineHandlers::LocalFileHandler.new(
         'spec/sdk/fixtures/percentage_split_environment.json'
       )
       flagsmith = Flagsmith::Client.new(
         environment_key: 'ser.server_key', offline_mode: true, offline_handler: offline_handler
       )
-
       # "client_key_account_two" hashes to 57.05 and "ser.server_key_account_two" to 62.53 in segment 1.
-      expect(flagsmith.get_identity_flags('account_two').is_feature_enabled('rollout')).to be(true)
-      expect(flagsmith.get_identity_segments('account_two').map(&:name)).to eq(['60% rollout'])
+      identifier = 'account_two'
+
+      # When
+      flags = flagsmith.get_identity_flags(identifier)
+      segments = flagsmith.get_identity_segments(identifier)
+
+      # Then
+      expect(flags.is_feature_enabled('rollout')).to be(true)
+      expect(segments.map(&:name)).to eq(['60% rollout'])
     end
   end
 
