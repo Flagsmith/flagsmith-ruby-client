@@ -22,7 +22,7 @@ RSpec.describe Flagsmith do
   end
 
   describe '#get_identity_flags' do
-    it 'should hash percentage splits with the environment document key, not the configured key' do
+    it 'puts an identity in the same percentage split segment as Flagsmith does' do
       offline_handler = Flagsmith::OfflineHandlers::LocalFileHandler.new(
         'spec/sdk/fixtures/percentage_split_environment.json'
       )
