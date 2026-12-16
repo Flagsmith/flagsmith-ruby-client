@@ -1,0 +1,56 @@
+{
+  "id": 1,
+  "api_key": "client_key",
+  "project": {
+    "id": 1,
+    "name": "Project",
+    "hide_disabled_flags": false,
+    "organisation": {
+      "id": 1,
+      "name": "Org",
+      "feature_analytics": false,
+      "stop_serving_flags": false,
+      "persist_trait_data": true
+    },
+    "segments": [
+      {
+        "id": 1,
+        "name": "60% rollout",
+        "rules": [
+          {
+            "type": "ALL",
+            "rules": [],
+            "conditions": [
+              {
+                "operator": "PERCENTAGE_SPLIT",
+                "value": "60",
+                "property_": "$.identity.key"
+              }
+            ]
+          }
+        ],
+        "feature_states": [
+          {
+            "django_id": 2,
+            "featurestate_uuid": "segment-state",
+            "enabled": true,
+            "feature_state_value": null,
+            "feature": {"id": 1, "name": "rollout", "type": "STANDARD"},
+            "multivariate_feature_state_values": []
+          }
+        ]
+      }
+    ]
+  },
+  "feature_states": [
+    {
+      "django_id": 1,
+      "featurestate_uuid": "default-state",
+      "enabled": false,
+      "feature_state_value": null,
+      "feature": {"id": 1, "name": "rollout", "type": "STANDARD"},
+      "multivariate_feature_state_values": []
+    }
+  ],
+  "identity_overrides": []
+}

@@ -426,7 +426,7 @@ module Flagsmith
       end
 
       Flagsmith::Engine::Identity.new(
-        identity_traits: trait_models, environment_api_key: environment_key, identifier: identifier
+        identity_traits: trait_models, environment_api_key: environment.api_key, identifier: identifier
       )
     end
     # rubocop:enable Metrics/MethodLength

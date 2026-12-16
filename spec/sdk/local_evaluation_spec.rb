@@ -21,6 +21,21 @@ RSpec.describe Flagsmith do
     end
   end
 
+  describe '#get_identity_flags' do
+    it 'should hash percentage splits with the environment document key, not the configured key' do
+      offline_handler = Flagsmith::OfflineHandlers::LocalFileHandler.new(
+        'spec/sdk/fixtures/percentage_split_environment.json'
+      )
+      flagsmith = Flagsmith::Client.new(
+        environment_key: 'ser.server_key', offline_mode: true, offline_handler: offline_handler
+      )
+
+      # "client_key_account_two" hashes to 57.05 and "ser.server_key_account_two" to 62.53 in segment 1.
+      expect(flagsmith.get_identity_flags('account_two').is_feature_enabled('rollout')).to be(true)
+      expect(flagsmith.get_identity_segments('account_two').map(&:name)).to eq(['60% rollout'])
+    end
+  end
+
   describe '#get_multivariate_flags' do
     it 'should return a 100% multivariate variation in local evaluation' do
       allow_any_instance_of(Flagsmith::Client).to receive(:api_client).and_return(mock_api_client)
